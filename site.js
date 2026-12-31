@@ -229,7 +229,10 @@
     bannerZeigen(false);
     if (!document.getElementById("anfahrt")) return;
     if (wert === "ja") karteZeichnen();
-    else ruheZeigen(true);
+    else {
+      karteWeg();
+      ruheZeigen(true);
+    }
   }
 
   var stand = lesen();

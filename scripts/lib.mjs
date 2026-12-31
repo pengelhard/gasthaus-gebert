@@ -755,6 +755,104 @@ export function collectInvariantIssues() {
     }
   }
 
+  issues.push(...collectLegalConsentIssues(pages));
+
+  return issues;
+}
+
+const DRITT_RESSOURCE = /<(?:script|img|iframe|source|embed|audio|video)\b[^>]*\s(?:src|srcset)=["']https?:\/\/|<link\b[^>]*\shref=["']https?:\/\/|url\(\s*["']?https?:\/\//i;
+const OS_PLATTFORM = /ec\.europa\.eu\/consumers\/odr|online-streitbeilegung|OS-Plattform der EU/i;
+const IMPRESSUM_PFLICHT = [
+  "§ 5 DDG",
+  "Michael Gebert",
+  "Obermögersheim 182",
+  "91717 Wassertrüdingen",
+  "09836 441",
+  "[FEHLT: Rechtsform]",
+  "[FEHLT: E-Mail-Adresse]",
+  "[FEHLT: USt-IdNr., falls vorhanden]",
+  "[FEHLT: Handelsregister und Nummer, falls eingetragen]",
+  "[FEHLT: Aufsichtsbehörde für die Gaststättenerlaubnis]",
+  "TODO GEBERT",
+];
+const DATENSCHUTZ_PFLICHT = [
+  "Stand: 31. Dezember 2026",
+  "[FEHLT: E-Mail-Adresse]",
+  "TODO GEBERT",
+  "GitHub Pages",
+  "EU-US Data Privacy Framework",
+  "Art. 6 Abs. 1 lit. a DSGVO",
+  "§ 25 Abs. 1 TDDDG",
+  "localStorage",
+  "gasthaus-karte",
+  "OpenStreetMap",
+  "BayLDA",
+  "Cookie-Einstellungen",
+  "Karte laden",
+];
+
+export function collectLegalConsentIssues(pages = parsedPages()) {
+  const issues = [];
+
+  for (const file of listHtmlFiles()) {
+    const html = fs.readFileSync(path.join(root, file), "utf8");
+    if (!html.includes('href="impressum.html"')) issues.push(`${file}: Fuß braucht den Link auf impressum.html`);
+    if (!html.includes('href="datenschutz.html"')) issues.push(`${file}: Fuß braucht den Link auf datenschutz.html`);
+    if (!html.includes("cookie-einstellungen")) issues.push(`${file}: Fuß braucht Cookie-Einstellungen`);
+    if (DRITT_RESSOURCE.test(html)) issues.push(`${file}: lädt eine Ressource von einem fremden Host`);
+    if (OS_PLATTFORM.test(html)) issues.push(`${file}: Link zur abgeschalteten OS-Plattform ist nicht erlaubt`);
+    if (/<iframe\b/i.test(html)) issues.push(`${file}: iframe würde Drittinhalt ohne Einwilligung laden können`);
+    const doc = pages.get(file);
+    if (doc) {
+      for (const ref of doc.refs) {
+        if (ref.attr === "src" && /^https?:\/\//i.test(ref.value)) {
+          issues.push(`${file}: src zeigt auf einen fremden Host (${ref.value})`);
+        }
+      }
+    }
+  }
+
+  const impressum = fs.readFileSync(path.join(root, "impressum.html"), "utf8");
+  for (const needle of IMPRESSUM_PFLICHT) {
+    if (!impressum.includes(needle)) issues.push(`impressum.html: Angabe fehlt (${needle})`);
+  }
+
+  const datenschutz = fs.readFileSync(path.join(root, "datenschutz.html"), "utf8");
+  for (const needle of DATENSCHUTZ_PFLICHT) {
+    if (!datenschutz.includes(needle)) issues.push(`datenschutz.html: Angabe fehlt (${needle})`);
+  }
+
+  const kontakt = fs.readFileSync(path.join(root, "kontakt.html"), "utf8");
+  if (!kontakt.includes('id="karte-ruhe"') || !kontakt.includes('id="karte-laden"')) {
+    issues.push("kontakt.html: Platzhalter für die Karte fehlt");
+  }
+  if (!/>\s*Karte laden\s*</.test(kontakt)) issues.push("kontakt.html: Knopf „Karte laden“ fehlt");
+  if (!kontakt.includes("assets/leaflet/leaflet.js") || !kontakt.includes("assets/leaflet/leaflet.css")) {
+    issues.push("kontakt.html: Leaflet muss lokal eingebunden sein");
+  }
+  if (!kontakt.includes("google.com/maps/dir/")) issues.push("kontakt.html: Link zum Routenplaner fehlt");
+
+  const site = fs.readFileSync(path.join(root, "site.js"), "utf8");
+  for (const needle of ["Akzeptieren", "Ablehnen", "gasthaus-karte", "localStorage", "tile.openstreetmap.org", "scrollWheelZoom: true", "touchZoom: true"]) {
+    if (!site.includes(needle)) issues.push(`site.js: Einwilligung oder Karte unvollständig (${needle})`);
+  }
+  if (/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(site)) {
+    issues.push("site.js: externe Schriften sind nicht erlaubt");
+  }
+
+  for (const file of walkFiles()) {
+    if (!/\.(html|css|js)$/i.test(file.name)) continue;
+    if (file.rel.startsWith("assets/leaflet/")) continue;
+    const text = readText(file.abs);
+    if (text == null) continue;
+    if (/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(text)) {
+      issues.push(`${file.rel}: Google Fonts dürfen nicht von fremden Hosts kommen`);
+    }
+    if (file.rel.endsWith(".css") && /url\(\s*["']?https?:\/\//i.test(text)) {
+      issues.push(`${file.rel}: CSS lädt eine Ressource von einem fremden Host`);
+    }
+  }
+
   return issues;
 }
 

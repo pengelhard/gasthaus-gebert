@@ -5,6 +5,7 @@ import {
   classifyRef,
   collectBuildIssues,
   collectInvariantIssues,
+  collectLegalConsentIssues,
   collectLintIssues,
   parseHtml,
   parseJekyllConfig,
@@ -77,4 +78,8 @@ test("Lint, Invarianten und Build des Repos sind grün", () => {
   assert.deepEqual(collectLintIssues(), []);
   assert.deepEqual(collectInvariantIssues(), []);
   assert.deepEqual(collectBuildIssues(), []);
+});
+
+test("Rechtstexte, Fußlinks und Karteneinwilligung sind abgesichert", () => {
+  assert.deepEqual(collectLegalConsentIssues(), []);
 });
