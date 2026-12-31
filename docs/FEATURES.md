@@ -9,7 +9,7 @@ Jede `*.html` im Wurzelverzeichnis hat dieselbe Hülle.
 - Demo-Leiste (`.demo-leiste`): kennzeichnet den Entwurf und dass Telefon und Adresse zu bestätigen sind.
 - Sprunglink auf `#inhalt`.
 - Kopf: Logo nach `index.html`, Hauptnavigation `#hauptnav`, Anruf-Link `tel:+499836441` (angezeigt als 09836 441, Klasse `.bestaetigen`), Menü-Knopf `.menue-knopf`.
-- Fuß: Logo, Claim, Adresse Obermögersheim 182, 91717 Wassertrüdingen, Telefon, Links auf `impressum.html` und `datenschutz.html`, Platzhalter für Instagram und Facebook.
+- Fuß: Logo, Claim, Adresse Obermögersheim 182, 91717 Wassertrüdingen, Telefon, Links auf `impressum.html` und `datenschutz.html`, Knopf „Cookie-Einstellungen“.
 - Anrufleiste `.rufleiste` mit demselben Telefonlink.
 - Eingebunden: `style.css`, `inhalte.js`, `site.js`. Favicons unter `assets/`.
 - Meta `robots` ist `noindex, nofollow`. `theme-color` ist `#185C0A`.
@@ -106,32 +106,40 @@ Prüfen: Seite öffnen und den Link auf `familienfeiern.html#anfrage` folgen.
 
 ## Kontakt `kontakt.html`
 
-`#reservierung` sagt, dass es keine Online-Reservierung gibt und ein Anruf genügt. Dieselbe Adresse und dasselbe Telefon wie auf den anderen Seiten. `#anfahrt` mit der Google-Maps-Karte, nur auf dieser Seite. `#zeiten` mit denselben Öffnungszeiten wie auf der Startseite. Die E-Mail-Adresse fehlt noch, der Inhaber ist im Impressum genannt. Platzhalter für Parken, Bus und Social-Profile. JSON-LD wie auf der Startseite, einschließlich der Öffnungszeiten.
+`#reservierung` sagt, dass es keine Online-Reservierung gibt und ein Anruf genügt. Dieselbe Adresse und dasselbe Telefon wie auf den anderen Seiten. `#anfahrt` mit Leaflet und OpenStreetMap-Kacheln, nur nach Einwilligung, nur auf dieser Seite. `#zeiten` mit denselben Öffnungszeiten wie auf der Startseite. Die E-Mail-Adresse fehlt noch, der Inhaber ist im Impressum genannt. JSON-LD wie auf der Startseite, einschließlich der Öffnungszeiten.
 
-Prüfen: `kontakt.html#reservierung` und `#anfahrt` öffnen. Es gibt kein Reservierungsformular.
+Prüfen: `kontakt.html#reservierung` und `#anfahrt` öffnen. Ohne Einwilligung bleibt der Platzhalter. Es gibt kein Reservierungsformular.
+
+## Recht & Einwilligung
+
+Karte und jeder andere externe Drittinhalt laden erst nach aktiver Zustimmung. Ohne Zustimmung gehen beim ersten Laden keine Requests an Drittanbieter-Domains; Schriften, Leaflet und Seitenskripte liegen lokal. Der Banner hat gleichwertige Knöpfe „Akzeptieren“ und „Ablehnen“. Die Entscheidung liegt in `localStorage` unter `gasthaus-karte`. Nach Ablehnung zeigt der Platzhalter Adresse, Knopf „Karte laden“ und den Link zum Google-Maps-Routenplaner. „Cookie-Einstellungen“ im Fuß öffnet die Wahl erneut. Zoomen bleibt ohne Strg- oder Zwei-Finger-Zwang (`scrollWheelZoom` und `touchZoom` an).
+
+Impressum und Datenschutz sind über den Fuß jeder Seite erreichbar. Fehlende Pflichtangaben stehen als `[FEHLT: …]` und im Code als `TODO GEBERT`.
+
+Prüfen: Kontaktseite ohne gespeicherte Wahl öffnen, Netzwerk-Tab: keine Kacheln. Ablehnen, Platzhalter und „Karte laden“ sehen. Akzeptieren, Karte erscheint. `npm run verify` prüft Fußlinks, Platzhalter, lokale Einbindung und dass HTML, CSS und Seitenskripte keine fremden Ressourcen laden.
 
 ## Impressum `impressum.html`
 
-Entwurf nach § 5 DDG: Gasthaus Gebert, Inhaber Michael Gebert, Adresse und Telefon wie auf den anderen Seiten. E-Mail, USt-IdNr., Handelsregister sowie Aufsichtsbehörde und Gaststättenerlaubnis stehen als `[bitte ergänzen]`. Verantwortlich nach § 18 Abs. 2 MStV ist Michael Gebert. Hinweis nach § 36 VSBG: keine Teilnahme an einer Verbraucherschlichtung. Kein Verweis auf die eingestellte OS-Plattform. Bildnachweis für die Speisenfotos. Der Entwurf ist vor einer echten Veröffentlichung rechtlich zu prüfen.
+Angaben nach § 5 DDG: Gasthaus Gebert, Inhaber Michael Gebert, Adresse und Telefon wie auf den anderen Seiten. Rechtsform, E-Mail, USt-IdNr., Handelsregister sowie Aufsichtsbehörde für die Gaststättenerlaubnis stehen als `[FEHLT: …]`. Verantwortlich nach § 18 Abs. 2 MStV ist Michael Gebert. Hinweis nach § 36 VSBG: keine Teilnahme an einer Verbraucherschlichtung. Kein Verweis auf die eingestellte OS-Plattform. Bildnachweis für die Speisenfotos. Vor einer echten Veröffentlichung rechtlich prüfen.
 
 Prüfen: Seite öffnen. Sie ist über den Fuß erreichbar, nicht über die Hauptnavigation.
 
 ## Datenschutz `datenschutz.html`
 
-Entwurf, Stand November 2026, vor einer echten Veröffentlichung rechtlich zu prüfen. Er beschreibt nur, was der Code tut:
+Stand 31. Dezember 2026, vor einer echten Veröffentlichung rechtlich zu prüfen. Er beschreibt nur, was der Code tut:
 
-- Verantwortlicher Michael Gebert, Adresse und Telefon wie auf den Seiten, E-Mail `[bitte ergänzen]`
+- Verantwortlicher Michael Gebert, Adresse und Telefon wie auf den Seiten, E-Mail `[FEHLT: E-Mail-Adresse]`
 - Hosting bei GitHub Pages, Server-Logs und IP-Adresse, Server können in den USA stehen, EU-US Data Privacy Framework
 - Telefonlink öffnet die Anruffunktion, die Website speichert den Anruf nicht
 - keine E-Mail-Adresse und kein `mailto`
 - Formular auf Familienfeiern und Catering sendet nichts: `action="#"`, Knopf deaktiviert, kein Formulardienst
-- Google-Maps-iframe nur auf der Kontaktseite; Bewertungen sind statischer Text plus Link
+- Leaflet lokal, OpenStreetMap-Kacheln erst nach Einwilligung; Bewertungen sind statischer Text plus Link
 - Schriften vom selben Server
-- keine Cookies und kein Analysewerkzeug im Code der Seiten
+- Entscheidung zur Karte in `localStorage`, keine Cookies und kein Analysewerkzeug
 - Auslieferung über HTTPS
-- Betroffenenrechte und Beschwerde an das BayLDA in Ansbach
+- Betroffenenrechte, Widerruf über Cookie-Einstellungen, Beschwerde an das BayLDA in Ansbach
 
-Prüfen: Seite öffnen und die vier Abschnitte lesen. Im Quelltext der anderen Seiten kein Analyse-Skript suchen: eingebunden sind nur `inhalte.js` und `site.js`.
+Prüfen: Seite öffnen. Im Quelltext der anderen Seiten kein Analyse-Skript suchen: eingebunden sind nur `inhalte.js` und `site.js`, auf Kontakt zusätzlich lokales Leaflet.
 
 ## Gestaltung und Dateien
 
@@ -145,10 +153,9 @@ Prüfen: Netzwerk-Tab beim Laden. Schriften kommen aus `assets/fonts/`, nicht vo
 
 ## Offen
 
-- E-Mail, USt-IdNr., Handelsregister, Aufsichtsbehörde und Gaststättenerlaubnis. Impressum und Datenschutz vor einer echten Veröffentlichung rechtlich prüfen.
+- Rechtsform, E-Mail, USt-IdNr., Handelsregister, Aufsichtsbehörde und Gaststättenerlaubnis. Impressum und Datenschutz vor einer echten Veröffentlichung rechtlich prüfen.
 - Speisen, Getränke, Catering-Angebote und alle Preise.
 - Ob die Kegelbahn vollautomatisch ist, wie viele Bahnen es gibt und was sie kostet.
 - Fotos von Außenansicht, Gastraum, Saal, Kegelbahn, Biergarten, Catering und Herstellung. Rechte an den Speisenfotos aus den Google-Maps-Inhaberfotos.
 - Parkplätze, Bus, Instagram, Facebook.
-- Ob Google Maps vor einem echten Livegang so eingebunden bleiben darf.
 - Ob neben GitHub Pages ein weiterer Hoster hängt. Im Repo steht dazu nichts.

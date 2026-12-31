@@ -33,10 +33,11 @@ Für Außenansicht, Gastraum, Saal, Kegelbahn, Biergarten, Catering und Herstell
 
 ## Offene Platzhalter
 
+- Rechtsform
 - E-Mail-Adresse
-- Umsatzsteuer-Identifikationsnummer
-- Handelsregister, falls vorhanden
-- Zuständige Aufsichtsbehörde und Gaststättenerlaubnis
+- Umsatzsteuer-Identifikationsnummer, falls vorhanden
+- Handelsregister und Nummer, falls eingetragen
+- Zuständige Aufsichtsbehörde für die Gaststättenerlaubnis
 - Speisen, Getränke, Catering-Angebote und alle Preise
 - Fotos von Außenansicht, Gastraum, Saal, Kegelbahn, Biergarten, Catering und Herstellung
 - Instagram und Facebook

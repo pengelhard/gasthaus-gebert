@@ -44,6 +44,6 @@ Die Demo-Sperre (`noindex, nofollow` und `Disallow: /`) ist eine Invariante der 
 
 ## Offen
 
-- Impressum und Datenschutz nennen den Betreiber noch nicht.
-- Adresse und Telefon sind in den Seiten als unbestätigt markiert.
+- Impressum und Datenschutz nennen Michael Gebert, Adresse und Telefon. Rechtsform, E-Mail, USt-IdNr., Handelsregister und die Aufsichtsbehörde für die Gaststättenerlaubnis fehlen noch und stehen als `[FEHLT: …]`.
+- Adresse und Telefon stehen ohne Prüfhinweis auf den Seiten; die Bestätigung durch den Betreiber bleibt offen.
 - Ob `npm run verify` ein Pflicht-Check vor dem Merge wird, ist eine Einstellung am Repo. Heute hält ein roter Lauf den Pages-Deploy nicht auf.
